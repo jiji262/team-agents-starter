@@ -193,7 +193,7 @@ gh issue close 5
 
 ## 先练手
 
-1. 点页面上方的 **Use this template**，选 **Create a new repository**。名字填 `shop`，选 Public，因为免费套餐的私有仓库没有草稿 PR 和规则集。
+1. 登录 GitHub，点页面上方的 **Use this template**，没登录看不到这个按钮。再选 **Create a new repository**。名字填 `shop`，选 Public，因为免费套餐的私有仓库没有草稿 PR 和规则集。
 2. 在 Settings → Collaborators 里把一位同事加进来，第 5 步要两个人做。
 3. 克隆下来，从第 3 步往下做。11 个文件已经在里面，第 4 步从看检查那条开始。没有检查记录的，推一次提交就有。
 4. 练完在 Settings 最下面删掉这个仓库。
