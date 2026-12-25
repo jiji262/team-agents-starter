@@ -118,7 +118,7 @@ claude -p --model opus "只回复：好"
 
 ## 第 4 步：推上去，打开规则集
 
-先提交这 11 个文件。没用这份 `ci.yml` 的，从清单里去掉它：
+先把这 11 个文件加进来。没用这份 `ci.yml` 的，从清单里去掉它：
 
 ```bash
 git add AGENTS.md CLAUDE.md scripts/claim.sh scripts/radar.sh \
@@ -126,9 +126,16 @@ git add AGENTS.md CLAUDE.md scripts/claim.sh scripts/radar.sh \
   .github/pull_request_template.md .github/ISSUE_TEMPLATE/task.md \
   .github/workflows/ci.yml .github/rulesets/main.json
 git diff --cached --name-only
+```
+
+最后一条列出这次要提交的文件，应该正好是上面这些。少了哪个，多半是被 `.gitignore` 挡住了，用 `git add -f` 补上。都在了再提交：
+
+```bash
 git commit -m "加上多 Agent 协作规则"
 git push origin main
 ```
+
+main 本来就不让直接推的，换成开一个分支、提 PR，合并以后再往下做。
 
 过一两分钟看检查跑完没有，看到 `completed` 和 `success` 再往下走：
 
