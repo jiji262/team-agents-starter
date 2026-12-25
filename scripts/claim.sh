@@ -42,7 +42,7 @@ git fetch -q origin "$main" || exit 1
 mark=$(git commit-tree \
   "origin/$main^{tree}" \
   -p "origin/$main" \
-  -m "认领 #$n $RANDOM$RANDOM")
+  -m "认领 #$n $$-$RANDOM")
 ref=refs/heads/$branch
 # 冒号后面留空：远端没有才推得上去
 if ! git push -q origin "$mark:$ref" \
