@@ -8,8 +8,8 @@
 - **人来把关**：检查没过、没有别人批准，合不进 main。Agent 不批准，也不合并。
 
 <p>
-  <img src="docs/images/panorama.png" width="400" alt="三层分工：人、各自电脑上的 Agent、GitHub">
-  <img src="docs/images/flow.png" width="400" alt="一个任务从写到合，哪几步要人动手">
+  <img src="docs/images/panorama.png" width="400" align="top" alt="三层分工：人、各自电脑上的 Agent、GitHub">
+  <img src="docs/images/flow.png" width="400" align="top" alt="一个任务从写到合，哪几步要人动手">
 </p>
 
 为什么这么做、实测撞了几次，写在公众号「刷屏AI」的《万字实操｜小团队多 Agent 协作：七步让 Claude 和 Codex 不撞车》里。这里只写怎么装、怎么用。
@@ -136,6 +136,8 @@ git push origin main
 gh run list --workflow ci.yml --limit 1 --json status,conclusion --jq '.[0] | .status, .conclusion'
 ```
 
+看到 `failure`，运行 `gh run view --log-failed` 看卡在哪一行，常见的一种是仓库里没有 `package-lock.json`。报 `log not found` 的，是任务根本没启动，运行 `gh run view` 看最下面的 ANNOTATIONS。私有仓库多半是每月的免费额度用完了，或者账号付款失败。
+
 然后导入规则集，让 GitHub 合并后自动删分支。顺序不能反，规则集一打开，谁都不能直接推 main 了：
 
 ```bash
@@ -192,8 +194,9 @@ gh issue close 5
 ## 先练手
 
 1. 点页面上方的 **Use this template**，选 **Create a new repository**。名字填 `shop`，选 Public，因为免费套餐的私有仓库没有草稿 PR 和规则集。
-2. 克隆下来，从第 3 步往下做。11 个文件已经在里面，第 4 步从看检查那条开始。没有检查记录的，推一次提交就有。
-3. 练完在 Settings 最下面删掉这个仓库。
+2. 在 Settings → Collaborators 里把一位同事加进来，第 5 步要两个人做。
+3. 克隆下来，从第 3 步往下做。11 个文件已经在里面，第 4 步从看检查那条开始。没有检查记录的，推一次提交就有。
+4. 练完在 Settings 最下面删掉这个仓库。
 
 `src/`、`test/`、`package.json` 是一个没有依赖的小店，只为了让检查有测试可跑，装进你们仓库时不用复制。
 
@@ -203,8 +206,10 @@ gh issue close 5
 
 | 内容 | 验证到哪一步 |
 |---|---|
-| 规则、权限、两个脚本 | 在 macOS 上用真的 Claude Code 和 Codex 跑过，GitHub 那一侧是本机脚本模拟的 |
-| 第 1 步的复制命令 | 空仓库、已经有同名文件的仓库都试过，zsh 和 bash 各一遍 |
+| 从认领到转成正式 PR | 在 macOS 上用真的 Claude Code 和 Codex 跑过，GitHub 那一侧是本机脚本模拟的 |
+| 第 1 步的复制命令 | 空仓库、已经有同名文件的仓库都试过，zsh 和 bash 各一遍，原来的文件都没动 |
+| 第 1 步让 Agent 合 | 现在这版写法跑了 5 遍，Claude Code 4 遍，Codex 1 遍，都合对了 |
+| 第 3 步的自检 | 在这个仓库的克隆里跑过，结果和写的一致 |
 | `ci.yml` | 在这个仓库的 Actions 上跑过，通过 |
 | `radar.sh` | 在公开仓库 cli/cli 上只读跑过 |
 | 导入规则集、Use this template、网页上批准 | 照 GitHub 官方文档写，没有在真实仓库上点过 |
