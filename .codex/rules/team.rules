@@ -1,0 +1,8 @@
+# 批准和合并只由人在网页上点
+prefix_rule(
+    pattern = [
+        "gh", "pr",
+        ["merge", "review"],
+    ],
+    decision = "forbidden",
+)

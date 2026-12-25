@@ -1,0 +1,5 @@
+# 在沙箱里改代码。要联网、要推送时，
+# 先由另一个模型审一遍，不用人守着点
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
