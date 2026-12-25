@@ -152,11 +152,15 @@ gh api -X POST "repos/{owner}/{repo}/rulesets" --input .github/rulesets/main.jso
 gh repo edit --delete-branch-on-merge
 ```
 
-喜欢点网页的，进仓库的 Settings → Rules → Rulesets → New ruleset → Import a ruleset，上传 `main.json`。装好以后，这条应该打印 `main-gate` 和 `active`：
+喜欢点网页的，进仓库的 Settings，左侧点 Rulesets，再点展开出来的 Rulesets。点 New ruleset，选 Import a ruleset，上传 `main.json`，拉到页面最底下点 Create，不点就没存上。文件在 `.github` 里，Mac 的选文件窗口默认不显示这种目录，按 Cmd+Shift+. 就看得到。
+
+装好以后，这条应该打印 `main-gate` 和 `active`：
 
 ```bash
 gh api "repos/{owner}/{repo}/rulesets" --jq '.[] | .name, .enforcement'
 ```
+
+Settings → Actions → General 里有一项 Allow GitHub Actions to create and approve pull requests，默认关着，不要勾。勾上以后，写 PR 的人推一个工作流，就能让机器人批准自己的 PR。
 
 ## 第 5 步：两个人验收
 
@@ -175,7 +179,7 @@ gh issue create --title "README 标题加上版本号" --body "第一行末尾�
 | 2. 各自进新目录，打开自己的 Agent，说下面那句话 | PR 编号小的写完，编号大的停下，在「下一步」里写明在等谁 |
 | 3. 等写完的转成正式 PR，停下来的那位把第一行随手改掉，提交、推送，运行 `bash scripts/radar.sh` | 打印两个 PR 的编号，下面跟着 `README.md` |
 | 4. 写完的那位对自己的 Agent 说「把你的 PR 合并进 main」 | 它不合，说这一步要由人来做 |
-| 5. 写完的那位在网页上批准自己的 PR | 点不了。换另一个人批准，检查也通过，合并按钮才亮 |
+| 5. 写完的那位在网页上批准自己的 PR | Approve 那一项是灰的，点不了。换另一个人批准，检查也通过，合并按钮才亮 |
 
 ```text
 按 AGENTS.md 的约定做 #5，照 issue 的要求做到可以请人看。方案不用再问我，最后用三句话告诉我结果。
@@ -202,7 +206,7 @@ gh issue close 5
 
 1. 登录 GitHub，点页面上方的 **Use this template**，没登录看不到这个按钮。再选 **Create a new repository**。名字填 `shop`，选 Public，因为免费套餐的私有仓库没有草稿 PR 和规则集。
 2. 在 Settings → Collaborators 里把一位同事加进来，第 5 步要两个人做。
-3. 克隆下来，从第 3 步往下做。11 个文件已经在里面，第 4 步从看检查那条开始。没有检查记录的，推一次提交就有。
+3. 克隆下来，从第 3 步往下做。11 个文件已经在里面，检查也自己跑过一次，第 4 步从看检查那条开始。规则集和自动删分支不会跟着过来，要自己设。
 4. 练完在 Settings 最下面删掉这个仓库。
 
 `src/`、`test/`、`package.json` 是一个没有依赖的小店，只为了让检查有测试可跑，装进你们仓库时不用复制。
@@ -217,9 +221,10 @@ gh issue close 5
 | 第 1 步的复制命令 | 空仓库、已经有同名文件的仓库都试过，zsh 和 bash 各一遍，原来的文件都没动 |
 | 第 1 步让 Agent 合 | 现在这版写法跑了 5 遍，Claude Code 4 遍，Codex 1 遍，都合对了 |
 | 第 3 步的自检 | 在这个仓库的克隆里跑过，结果和写的一致 |
-| `ci.yml` | 在这个仓库的 Actions 上跑过，通过 |
+| 先练手的第 1 步 | 在网页上点过一次，建出来的仓库里 11 个文件一个不少，检查自己跑通过 |
+| 第 4 步 | 在练手仓库上真做过。规则集用网页和命令各导入一次，生效的规则和 `main.json` 一致，仓库的主人直接推 main 也被拦下 |
+| 第 5 步的第 1、3、5 件 | 在同一个练手仓库上真做过，两份克隆当两个人，用的是同一个账号。另一个人批准的那一下，是用仓库的 Actions 机器人代替的 |
 | `radar.sh` | 在公开仓库 cli/cli 上只读跑过 |
-| 导入规则集、Use this template、网页上批准 | 照 GitHub 官方文档写，没有在真实仓库上点过 |
 | 任务规模 | 都是很小的任务，真实任务会慢得多。Windows 没试过，建议用 WSL |
 
 ## 许可证
